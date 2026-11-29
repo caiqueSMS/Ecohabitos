@@ -1,59 +1,71 @@
-# Ecohabitos
+# EcoHábitos
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Aplicação web em Angular para registrar hábitos sustentáveis e acompanhar quanto CO₂ eles
+ajudam a evitar.
 
-## Development server
+Aluno: Caique Silva Miranda Santos
 
-To start a local development server, run:
+## Problema
 
-```bash
+Resolver os problemas da emissão de CO2 no meio ambiente, incentivando as pessoas a adotarem hábitos saudáveis ao meio ambiente.
+
+## O que o app faz
+
+- Registra hábitos sustentáveis (ir de bicicleta, banho curto, refeição sem carne etc.)
+- Permite concluir e remover hábitos
+- Calcula o CO₂ evitado: [quantidade × fator de emissão de cada hábito]
+- Mostra o total evitado e o progresso da meta semanal, que a pessoa pode alterar
+- Tem uma segunda tela com a dica do dia
+- Guarda os dados no navegador (localStorage), então a lista continua ali ao recarregar ou
+fechar a página
+
+## Tecnologias
+
+Angular, TypeScript e localStorage.
+
+## Como executar
+
+Pré-requisitos: Node.js e Angular CLI instalados.
+
+```
+git clone https://github.com/caiqueSMS/Ecohabitos.git
+cd ecohabitos
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Depois, abra `http://localhost:4200` no navegador.
 
-## Code scaffolding
+Para gerar a versão final: `ng build`.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Estrutura principal
 
-```bash
-ng generate component component-name
-```
+- `src/app/home.ts`: tela principal (lista e formulário)
+- `src/app/item-habito.ts`: componente de cada hábito
+- `src/app/habitos.service.ts`: guarda a lista e cuida da persistência
+- `src/app/dicas.ts`: segunda tela
+- `src/app/app.routes.ts`: rotas
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Fontes dos fatores de emissão
 
-```bash
-ng generate --help
-```
+Fontes utilizadas para fazer as estimativas no catálogo: 
 
-## Building
+estudo mostrando que pedalar economiza cerca de 0,12kg de CO2/km  
 
-To build the project run:
+http://large.stanford.edu/courses/2022/ph240/schutt2/ 
 
-```bash
-ng build
-```
+  
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Estudo mostrando que ônibus gasta cerca de 1,25kg de CO2/km por pessoa: https://www.cnnbrasil.com.br/nacional/brasil/uso-de-transporte-coletivo-ajuda-a-emitir-menos-poluentes-do-que-carros/#goog_rewarded 
 
-## Running unit tests
+  
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Estudo mostrando o consumo de CO2 evitado ao reduzir o tempo de banho: 
 
-```bash
-ng test
-```
+https://olhardigital.com.br/curiosidades/2026/09/30/menos-3-minutos-no-banho-podem-fazer-diferenca-saiba-por-que-reduzir-o-tempo-no-chuveiro-ajuda-a-controlar-o-consumo-de-energia-em-casa/ 
 
-## Running end-to-end tests
+  
 
-For end-to-end (e2e) testing, run:
+Estudo mostrando que cada refeição sem carne economiza 14kgs de CO2: 
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+https://sescap-pr.org.br/noticias/sescap-pr-verde-um-dia-sem-carne-34l-de-agua-e-14kg-de-gases-a-menos/  

@@ -1,1 +1,30 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilo global do app */
+:root {
+  --fundo: #f2f5ee;
+  --tinta: #1e2b22;
+  --verde: #2f6b4f;
+  --verde-claro: #c9e4cf;
+  --terra: #b5543a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.6;
+}
+main { max-width: 640px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1, h2 { line-height: 1.2; }
+input {
+  font: inherit; padding: .5rem .6rem;
+  border: 1px solid var(--verde); border-radius: 6px; background: #fff;
+}
+button {
+  font: inherit; padding: .5rem .9rem; cursor: pointer;
+  border: 1px solid var(--verde); border-radius: 6px;
+  background: var(--verde); color: #fff;
+}
+button.sec { background: transparent; color: var(--verde); }
+button.perigo { background: transparent; color: var(--terra); border-color: var(--terra); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #e0a82e; outline-offset: 2px; }
